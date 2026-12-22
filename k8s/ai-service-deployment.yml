@@ -19,7 +19,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: devboard-ai-service
-          image: himanshugohil18/devboard-ai-service:sha-ed32fc2
+          image: himanshugohil18/devboard-ai-service:sha-8087bed
           ports:
             - containerPort: 3005
           env:
