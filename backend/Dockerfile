@@ -24,7 +24,7 @@ WORKDIR /app
 COPY --from=builder --chown=nonroot:nonroot \
     /app/devboard-backend ./devboard-backend
 
-USER nonroot:nonroot
+USER 65532:65532
 
 EXPOSE 8080
 
