@@ -37,6 +37,8 @@ jobs:
         with:
           context: ./${{ matrix.folders }}
           push: true
+          cache-from: type=gha,scope=${{ matrix.folders }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.folders }}
           # Only the frontend Dockerfile declares these; the others ignore them.
           build-args: |
             VITE_OTEL_ENABLED=true

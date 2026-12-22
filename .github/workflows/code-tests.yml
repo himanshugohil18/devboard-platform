@@ -28,7 +28,7 @@ jobs:
                 cache-dependency-path: frontend/package-lock.json
 
             - name: Install Dependencies
-              run: npm install --legacy-peer-deps
+              run: npm ci --legacy-peer-deps
               working-directory: frontend
 
             - name: Frontend Tests
@@ -39,6 +39,8 @@ jobs:
               uses: actions/setup-python@v7
               with:
                 python-version: '3.13'
+                cache: pip
+                cache-dependency-path: ai-service/requirements-dev.lock
 
             - name: Python Tests
               run: |
