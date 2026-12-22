@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
       - name: devboard-backend
-        image: himanshugohil18/devboard-backend:sha-8087bed
+        image: himanshugohil18/devboard-backend:sha-122c074
         ports:
           - containerPort: 8080
         env:

@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
       - name: devboard-frontend
-        image: himanshugohil18/devboard-frontend:sha-8087bed
+        image: himanshugohil18/devboard-frontend:sha-122c074
         ports:
         - containerPort: 4173
         livenessProbe:
