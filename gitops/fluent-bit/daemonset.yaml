@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: fluent-bit
+  namespace: elastic-logs
+spec:
+  selector:
+    matchLabels:
+      app: fluent-bit
+  template:
+    metadata:
+      labels:
+        app: fluent-bit
+    spec:
+      serviceAccountName: fluent-bit
+      containers:
+        - name: fluent-bit
+          image: fluent/fluent-bit:3.2.10
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: ES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: devboard-logs-es-elastic-user
+                  key: elastic
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          volumeMounts:
+            - name: config
+              mountPath: /fluent-bit/etc/fluent-bit.conf
+              subPath: fluent-bit.conf
+              readOnly: true
+            - name: varlog
+              mountPath: /var/log
+              readOnly: true
+            - name: position-db
+              mountPath: /var/lib/fluent-bit
+            - name: elasticsearch-ca
+              mountPath: /fluent-bit/tls
+              readOnly: true
+      tolerations:
+        - operator: Exists
+          effect: NoSchedule
+      volumes:
+        - name: config
+          configMap:
+            name: fluent-bit-config
+        - name: varlog
+          hostPath:
+            path: /var/log
+            type: Directory
+        - name: position-db
+          hostPath:
+            path: /var/lib/fluent-bit
+            type: DirectoryOrCreate
+        - name: elasticsearch-ca
+          secret:
+            secretName: devboard-logs-es-http-certs-public
+            items:
+              - key: ca.crt
+                path: ca.crt

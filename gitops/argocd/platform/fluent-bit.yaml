@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: fluent-bit
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/himanshugohil18/devboard-platform.git
+    targetRevision: mega-project
+    path: gitops/fluent-bit
+    directory:
+      recurse: true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: elastic-logs
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true
