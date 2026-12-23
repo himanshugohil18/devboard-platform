@@ -89,10 +89,10 @@ gateway:
   className: envoy
   listenerPort: 80
   # Empty accepts any Host, which is what the raw load balancer URL needs.
-  hostname: ""
+  hostname: "devboard.careerosai.site"
   # Off by default: the chart must still work with no cert-manager and no domain.
   tls:
-    enabled: false
+    enabled: true
     port: 443
     # Must be in the Gateway's namespace. Empty -> "<fullname>-tls".
     secretName: ""
@@ -105,7 +105,7 @@ gateway:
 # RAW stack's Gateway, so the Helm stack needs its own Issuer. Each stack gets
 # its own load balancer, so they need separate hostnames and DNS records.
 certManager:
-  createIssuer: false
-  issuerName: ""
+  createIssuer: true
+  issuerName: devboard-letsencrypt
   server: https://acme-v02.api.letsencrypt.org/directory
   email: himanshu.gohil.in1@gmail.com
