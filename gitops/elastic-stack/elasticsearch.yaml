@@ -13,7 +13,7 @@ spec:
       podTemplate:
         spec:
           nodeSelector:
-            workload: observability
+            topology.kubernetes.io/zone: us-west-2a
           tolerations:
             - key: dedicated
               operator: Equal
