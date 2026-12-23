@@ -77,14 +77,14 @@
       },
       "targets": [
         {
-          "expr": "max(k6_http_req_duration_seconds_p95)",
+          "expr": "max by (testid) (k6_http_req_duration_p95)",
           "refId": "A",
-          "legendFormat": "{{service_name}}"
+          "legendFormat": "{{testid}}"
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "s"
+          "unit": "ms"
         },
         "overrides": []
       }
@@ -105,14 +105,14 @@
       },
       "targets": [
         {
-          "expr": "max(k6_http_req_duration_seconds_p99)",
+          "expr": "max by (testid) (k6_http_req_duration_p99)",
           "refId": "A",
-          "legendFormat": "{{service_name}}"
+          "legendFormat": "{{testid}}"
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "s"
+          "unit": "ms"
         },
         "overrides": []
       }
@@ -133,9 +133,9 @@
       },
       "targets": [
         {
-          "expr": "100 * sum(k6_http_req_failed_rate) / clamp_min(count(k6_http_req_failed_rate), 1)",
+          "expr": "100 * avg by (testid) (k6_http_req_failed_rate)",
           "refId": "A",
-          "legendFormat": "{{service_name}}"
+          "legendFormat": "{{testid}}"
         }
       ],
       "fieldConfig": {
@@ -197,9 +197,9 @@
       },
       "targets": [
         {
-          "expr": "100 * sum(rate(k6_checks_total{condition=\"nonzero\"}[1m])) / clamp_min(sum(rate(k6_checks_total[1m])), 1e-9)",
+          "expr": "100 * (1 - avg by (testid) (k6_devboard_failed_checks_rate))",
           "refId": "A",
-          "legendFormat": "{{service_name}}"
+          "legendFormat": "{{testid}}"
         }
       ],
       "fieldConfig": {
