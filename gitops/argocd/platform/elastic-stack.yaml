@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: elastic-stack
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/himanshugohil18/devboard-platform.git
+    targetRevision: mega-project
+    path: gitops/elastic-stack
+    directory:
+      recurse: true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: elastic-logs
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
