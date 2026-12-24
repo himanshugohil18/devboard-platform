@@ -1,0 +1,6 @@
+date,profile,endpoint,duration,target_rps,target_requests,completed_requests,actual_throughput_rps,average_latency_ms,p95_latency_ms,p99_latency_ms,failed_rate_percent,checks_passed,checks_total,peak_vus,notes
+2026-12-23,10-VU load,frontend homepage,not-preserved,,,"1321",,,"394.07","823.14",0,,,10,"Previously recorded k6 result; exact run duration not preserved"
+2026-12-23,20-VU stress,frontend homepage,not-preserved,,,"2569",,,"369.81","460.32",0,,,20,"Previously recorded k6 result; exact run duration not preserved"
+2026-12-24,smoke,not-preserved,not-preserved,,,"132",,"","414.31",,0,264,264,2,"Previously recorded smoke summary; detailed raw output not preserved"
+2026-12-24,50-RPS fixed arrival,GET /api/search?project_id=1&q=dashboard,5m,50,15000,15000,52.42,334.88,491.16,,0,30000,30000,61,"k6 output reported 1 dropped iteration; thresholds passed"
+2026-12-24,200-RPS fixed arrival,GET /api/search?project_id=1&q=dashboard,5m,200,60000,59999,200,408.38,565.83,,0,,,252,"Generated summary; 0 interrupted iterations; P99 not included"
