@@ -197,14 +197,14 @@ Prometheus currently retains 24 hours of data; no monthly availability or long-w
 
 ## 8. Screenshot evidence
 
-Screenshots are stored in [evidence/](evidence/). They include:
+Screenshots supplied in the conversation were reviewed. A compact evidence montage was prepared locally, but binary image upload to this repository was not completed with the available GitHub file-write path. The screenshots include:
 - k6 50 RPS run summary.
 - k6 200 RPS run summary.
 - Golden Signals dashboard view.
 - Traffic Spike & Reliability dashboard view.
 - Prometheus span-metrics and histogram query views.
 
-See [KNOWN-GAPS.md](KNOWN-GAPS.md) for the outstanding observability work.
+See [KNOWN-GAPS.md](KNOWN-GAPS.md) for the outstanding observability work. The image files still need to be added under this report folder's `evidence/` directory to make them browsable directly in GitHub.
 
 ## 9. Recommendations and next actions
 
