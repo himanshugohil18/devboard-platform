@@ -7,7 +7,7 @@ This folder records the DevBoard platform's logging, monitoring, distributed tra
 - [Full report](REPORT.md) — platform architecture, telemetry pipeline, test methodology, measured results, operational findings, and recommendations.
 - [Test results](test-results.csv) — machine-readable summary of the available k6 runs.
 - [Known gaps](KNOWN-GAPS.md) — dashboards and telemetry issues that remain open; this report does not label them complete.
-- [Evidence](evidence/) — screenshots supplied during the test review.
+- Screenshot evidence was reviewed in this conversation. A compact image montage was prepared locally, but binary screenshot upload to this repository was not completed; see the report's evidence note.
 
 ## Executive result
 
